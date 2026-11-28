@@ -121,7 +121,12 @@ public class GameService: IGameService
                 .Where(a => a.QuestionId == question.Id)
                 .Select(a => new AnswerOptionResponse { Id = a.Id, Text = a.Text })
                 .ToListAsync();
-
+        
+        List<string>? playerNames = await _db.Players
+            .Where(p => p.GameSessionId == session.Id)
+            .Select(p => p.Nickname)
+            .ToListAsync();
+        
         return new GameResponse
         {
             Id = session.Id,
@@ -138,7 +143,8 @@ public class GameService: IGameService
                 Position = question.Position,
                 Code = question.Code
             },
-            AnswerOptions = answers
+            AnswerOptions = answers,
+            PlayerNames = playerNames
         };
 
     }
@@ -227,8 +233,8 @@ public class GameService: IGameService
 
         return response;
     }
-
-
+    
+    
     //helpers
 
     private Task<int> CountQuestionsAsync(int deckId)

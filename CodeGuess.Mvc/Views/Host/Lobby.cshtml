@@ -9,7 +9,7 @@
     <section class="cg-join-box" aria-label="How to join">
         <div class="cg-join-at">
             <span class="cg-join-at-label">Join at</span>
-            <span class="cg-join-at-url">@Context.Request.Host</span>
+            <span class="cg-join-at-url">Localhost</span>
         </div>
 
         <div class="cg-join-code">
@@ -38,15 +38,33 @@
             <div>
                 <h2 class="cg-players-title">Players in the room</h2>
             </div>
-            <p id="member-count" class="cg-players-count"></p>
+            
+            <p id="member-count" class="cg-players-count">@(Model?.PlayerNames?.Count ?? 0)
+            </p>
         </div>
+        
 
-        <ul id="member-list" class="cg-players"></ul>
+        <ul id="member-list" class="cg-players">
+
+            @if (Model?.PlayerNames != null)
+            {
+                foreach (var playerName in Model.PlayerNames)
+                {
+                    <li>@playerName</li>
+                }
+            }
+        </ul>
     </section>
 
     <form asp-controller="Host" asp-action="Start" method="post" class="cg-host-actions">
         <input type="hidden" name="joinCode" value="@Model.JoinCode" />
-        <button id="start-button" type="submit" class="cg-form-btn cg-host-btn" disabled>Start game →</button>
+        
+        <button is="start-button"
+                type="submit"
+                class="cg-form-btn cg-host-btn"
+                disabled="@(Model?.PlayerNames == null)">
+            Start game →
+        </button>
     </form>
 </div>
 

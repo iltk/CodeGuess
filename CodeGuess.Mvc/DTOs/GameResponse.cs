@@ -28,4 +28,6 @@ public class GameResponse
     public QuestionResponse? Question { get; set; }
 
     public List<AnswerOptionResponse>? AnswerOptions { get; set; }
+    
+    public List<string>? PlayerNames { get; set; }
 }

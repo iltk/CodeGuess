@@ -66,7 +66,8 @@ public class HostController : Controller
             JoinCode = game.JoinCode,
             DeckName = deck?.Name ?? "Unknown deck",
             QuestionCount = game.TotalQuestions,
-            QuestionSeconds = game.QuestionSeconds
+            QuestionSeconds = game.QuestionSeconds,
+            PlayerNames = game.PlayerNames
         };
 
         return View(model);
