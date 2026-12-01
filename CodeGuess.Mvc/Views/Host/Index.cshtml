@@ -1,6 +1,11 @@
 @model List<DeckViewModel>
 @{
     ViewData["Title"] = "Host a game";
+    ViewData["ShowRain"] = true;
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/home.css" asp-append-version="true" />
 }
 
 <section class="d-flex flex-column align-items-center text-center px-3 py-5">

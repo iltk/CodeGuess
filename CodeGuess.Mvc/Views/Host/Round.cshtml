@@ -1,7 +1,10 @@
 @model HostRoundViewModel
 @{
-    ViewData["HideRain"] = true;
     var letters = "ABCD";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/host.css" asp-append-version="true" />
 }
 
 <main class="cg-round">

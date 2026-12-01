@@ -1,6 +1,5 @@
 @model LeaderBoardViewModel
 @{
-    ViewData["HideRain"] = true;
 
     // everyone, highest score first
     var ranked = Model.Players.OrderByDescending(p => p.Score).ToList();
@@ -10,6 +9,10 @@
         .Select((p, i) => $"{i + 1:00} {p.Nickname} — {p.Score:N0}")
         .Skip(3)
         .ToList();
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/host.css" asp-append-version="true" />
 }
 
 <main class="cg-final-host">

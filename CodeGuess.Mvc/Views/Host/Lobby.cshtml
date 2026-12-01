@@ -1,7 +1,6 @@
 @model LobbyViewModel
 @{
     ViewData["Title"] = "Lobby";
-    ViewData["HideRain"] = true;
 }
 
 <div id="lobby" class="cg-host" data-join-code="@Model.JoinCode">
@@ -59,14 +58,18 @@
     <form asp-controller="Host" asp-action="Start" method="post" class="cg-host-actions">
         <input type="hidden" name="joinCode" value="@Model.JoinCode" />
         
-        <button is="start-button"
+        <button id="start-button"
                 type="submit"
                 class="cg-form-btn cg-host-btn"
-                disabled="@(Model?.PlayerNames == null)">
+                disabled="@((Model?.PlayerNames?.Count ?? 0) == 0)">
             Start game →
         </button>
     </form>
 </div>
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/host.css" asp-append-version="true" />
+}
 
 @section Scripts {
     <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/8.0.7/signalr.min.js"></script>

@@ -1,5 +1,8 @@
 ﻿@{
-    var showRain = ViewData["HideRain"] as bool? != true;
+    var showRain = ViewData["ShowRain"] as bool? == true;
+    
+
+    
 }
 <!DOCTYPE html>
 <html lang="en">
@@ -9,8 +12,9 @@
     <title>@ViewData["Title"] - CodeGuess</title>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/tokens.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/CodeGuess.Mvc.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/base.css" asp-append-version="true" />
+    @* each view adds its own stylesheet: home.css, host.css or player.css *@
+    @await RenderSectionAsync("Styles", required: false)
 </head>
 <body class="d-flex flex-column min-vh-100">
 <div class="row g-0 flex-grow-1">

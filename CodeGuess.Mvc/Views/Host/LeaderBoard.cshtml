@@ -1,10 +1,13 @@
 @model LeaderBoardViewModel
 @{
-    ViewData["HideRain"] = true;
 
     //get top 5 players
     var top = Model.Players.OrderByDescending(p => p.Score).Take(5).ToList();
     var maxScore = top.Count > 0 ? top[0].Score : 0;
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/host.css" asp-append-version="true" />
 }
 
 <main class="cg-board">
