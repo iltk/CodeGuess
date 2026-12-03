@@ -18,7 +18,14 @@ public class DeckController : ControllerBase
     [HttpGet]
     public async Task<ActionResult<List<DeckResponse>>> GetDecks()
     {
-        return Ok(await _deckService.GetDecksAsync());
+        try
+        {
+            return Ok(await _deckService.GetDecksAsync());
+        }
+        catch (Exception)
+        {
+            return StatusCode(500, "Internal server error");
+        }
     }
     
 
