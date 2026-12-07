@@ -1,10 +1,12 @@
 using CodeGuess.Mvc.Models;
 using CodeGuess.Mvc.Services;
 using CodeGuess.Mvc.ViewModels;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace CodeGuess.Mvc.Controllers;
 
+[Authorize]
 public class HostController : Controller
 {
     private readonly IDeckService _deckService;

@@ -1,0 +1,22 @@
+@{
+    ViewData["Title"] = "Profile";
+    ViewData["ShowRain"] = true;
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/home.css" asp-append-version="true" />
+}
+
+<section class="d-flex flex-column align-items-center text-center px-3 py-5">
+
+    <p class="cg-hero-tagline mb-2">Host profile</p>
+    <h1 class="cg-profile-name mb-5">@User.Identity!.Name</h1>
+
+    <div class="cg-panel d-flex flex-column gap-3">
+        <a asp-controller="Host" asp-action="Index" class="cg-form-btn w-100 text-decoration-none">Host a game →</a>
+
+        <form asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="/" method="post">
+            <button type="submit" class="btn btn-outline-dark cg-btn-ghost w-100">Log out</button>
+        </form>
+    </div>
+</section>

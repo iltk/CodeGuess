@@ -43,6 +43,13 @@ a:hover {
 }
 .cg-header-logo:hover { background: var(--color-accent); color: var(--color-surface); }
 .cg-header-link { color: var(--color-ink); font-weight: 500; }
+.cg-header-nav { display: flex; align-items: center; gap: 24px; }
+.cg-profile-link {
+  display: inline-flex; align-items: center; gap: 8px;
+  text-decoration: none;
+}
+.cg-profile-link svg { width: 22px; height: 22px; }
+.cg-profile-link:hover { color: var(--color-accent); }
 
 
 /* ==========================================================================
