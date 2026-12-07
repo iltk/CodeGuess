@@ -16,6 +16,13 @@
 .cg-hero-scramble { color: var(--color-sage-scramble); }    /* added by site.js */
 .cg-hero-tagline { font-size: 19px; color: var(--color-text-secondary); }
 
+/* Profile page: the user's name/email, smaller than the hero logo */
+.cg-profile-name {
+  font-family: var(--font-mono); font-weight: 700;
+  font-size: clamp(22px, 3vw, 32px); letter-spacing: -.02em;
+  max-width: 100%; overflow-wrap: anywhere;
+}
+
 
 /* ==========================================================================
    SECTION: Panel (box with the Join / Host tabs)

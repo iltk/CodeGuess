@@ -37,16 +37,14 @@
                         <option value="@deck.Id">@deck.Name</option>
                     }
                 </select>
-                <p class="cg-form-hint mt-2 mb-0">Public decks: no account needed.</p>
+                <p class="cg-form-hint mt-2 mb-0">Pick a public deck.</p>
             </div>
 
             <button type="submit" class="cg-form-btn w-100">Create game →</button>
         </form>
 
-        <!-- Guest note: log in does nothing for now -->
         <div class="cg-guest-note mt-4">
-            <p>Hosting as a guest. Log in to build and host your own decks.</p>
-            <button type="button" class="btn btn-outline-dark cg-btn-ghost">Log in</button>
+            <p>Hosting as <strong>@User.Identity!.Name</strong></p>
         </div>
     </div>
 </section>

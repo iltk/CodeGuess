@@ -1,0 +1,17 @@
+@using Microsoft.AspNetCore.Identity
+@inject SignInManager<IdentityUser> SignInManager
+
+@if (SignInManager.IsSignedIn(User))
+{
+    <a class="cg-header-link cg-profile-link" asp-area="" asp-controller="Profile" asp-action="Index" title="Your profile">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="8" r="4" />
+            <path d="M4 21c0-4 3.6-7 8-7s8 3 8 7" />
+        </svg>
+        <span>@User.Identity!.Name</span>
+    </a>
+}
+else
+{
+    <a class="cg-header-link" asp-area="Identity" asp-page="/Account/Login">Log in</a>
+}
