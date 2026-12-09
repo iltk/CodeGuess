@@ -1,4 +1,4 @@
-using CodeGuess.Mvc.Models;
+using CodeGuess.Mvc.DTOs;
 using CodeGuess.Mvc.Services;
 using CodeGuess.Mvc.ViewModels;
 using Microsoft.AspNetCore.Authorization;

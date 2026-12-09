@@ -1,6 +1,5 @@
 using CodeGuess.Mvc.Controllers;
 using CodeGuess.Mvc.DTOs;
-using CodeGuess.Mvc.Models;
 using CodeGuess.Mvc.Services;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
