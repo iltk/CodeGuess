@@ -9,6 +9,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CodeGuess.Mvc", "CodeGuess.
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CodeGuess.API.Tests", "CodeGuess.API.Tests\CodeGuess.API.Tests.csproj", "{6A5166B5-B97E-45A5-99AA-B3A3EED49AEB}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CodeGuess.Mvc.Tests", "CodeGuess.Mvc.Tests\CodeGuess.Mvc.Tests.csproj", "{AF080115-045A-41C0-84E1-30B6805F57C7}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -30,5 +32,9 @@ Global
 		{6A5166B5-B97E-45A5-99AA-B3A3EED49AEB}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{6A5166B5-B97E-45A5-99AA-B3A3EED49AEB}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{6A5166B5-B97E-45A5-99AA-B3A3EED49AEB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{AF080115-045A-41C0-84E1-30B6805F57C7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AF080115-045A-41C0-84E1-30B6805F57C7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AF080115-045A-41C0-84E1-30B6805F57C7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AF080115-045A-41C0-84E1-30B6805F57C7}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal

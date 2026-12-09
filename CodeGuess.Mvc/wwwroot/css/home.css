@@ -65,6 +65,8 @@ a.cg-panel-tab:hover { background: var(--color-accent); color: var(--color-surfa
 /* Hint + error text */
 .cg-form-hint  { font-size: 15px; color: var(--color-text-muted); }
 .cg-form-error { display: block; font-size: 15px; color: var(--color-signal); }
+.cg-form-error ul { margin: 0; padding: 0; list-style: none; }
+.validation-summary-valid { display: none; }   /* asp-validation-summary with no errors */
 
 
 /* ==========================================================================

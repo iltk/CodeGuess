@@ -38,7 +38,7 @@ public class PlayController : Controller
 
         if (playerId == null)
         {
-            TempData["Error"] = error;
+            ModelState.AddModelError(string.Empty, error ?? "Could not join the game.");
             return View("Index", model);
         }
 

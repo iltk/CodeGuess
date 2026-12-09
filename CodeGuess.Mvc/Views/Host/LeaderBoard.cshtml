@@ -12,6 +12,11 @@
 
 <main class="cg-board">
 
+    @if (TempData["Error"] is string error)
+    {
+        <p class="text-danger text-center mb-0">@error</p>
+    }
+
     <div class="cg-board-head">
         <h1 class="cg-board-title">@(Model.IsFinished ? "Final results" : "Leaderboard")</h1>
     </div>

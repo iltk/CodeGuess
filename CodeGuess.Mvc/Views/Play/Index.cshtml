@@ -26,6 +26,8 @@
         }
 
         <form asp-controller="Play" asp-action="Join" method="post">
+            <div asp-validation-summary="ModelOnly" class="cg-form-error mb-3"></div>
+
             <div class="mb-3">
                 <label asp-for="JoinCode" class="cg-form-label">Game PIN</label>
                 <input asp-for="JoinCode" class="cg-form-input cg-form-input-pin w-100" placeholder="AIIA"

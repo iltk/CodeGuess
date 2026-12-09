@@ -5,6 +5,11 @@
 
 <div id="lobby" class="cg-host" data-join-code="@Model.JoinCode">
 
+    @if (TempData["Error"] is string error)
+    {
+        <p class="text-danger text-center mb-0">@error</p>
+    }
+
     <section class="cg-join-box" aria-label="How to join">
         <div class="cg-join-at">
             <span class="cg-join-at-label">Join at</span>
