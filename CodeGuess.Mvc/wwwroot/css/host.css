@@ -4,15 +4,6 @@
 
 
 /* ==========================================================================
-   SECTION: Host action buttons (centred row)
-   VIEW:    Host/Lobby, Host/LeaderBoard, Host/Final
-   ========================================================================== */
-.cg-host-actions,
-.cg-board-actions { display: flex; justify-content: center; }
-.cg-host-btn { padding: 0 32px; }
-
-
-/* ==========================================================================
    SECTION: Lobby (join code + game details + players)
    VIEW:    Host/Lobby
    ========================================================================== */
@@ -46,7 +37,7 @@
   padding: 18px 48px;
   background: var(--color-ink); color: var(--color-paper);
 }
-.cg-join-code-label { color: var(--color-on-bar-muted); }
+.cg-join-code-label { color: var(--color-text-faint); }
 .cg-join-code-value {
   font-family: var(--font-mono); font-weight: 700;
   font-size: clamp(64px, 9vw, 128px); line-height: .95; letter-spacing: .08em;
@@ -118,16 +109,10 @@
   min-height: 200px;
   align-items: center;
   border: 1.5px dashed var(--color-sage-300);
-}
-.cg-players:empty::before {
-  content: "Waiting for the first player";
   font-family: var(--font-mono); font-size: 18px; color: var(--color-text-muted);
 }
-.cg-players:empty::after {
-  content: "";
-  font-family: var(--font-mono); font-size: 18px; color: var(--color-text-muted);
-  animation: cg-dots 1.2s steps(4) infinite;    /* keyframes in base.css */
-}
+.cg-players:empty::before { content: "Waiting for the first player"; }
+.cg-players:empty::after  { content: ""; animation: cg-dots 1.2s steps(4) infinite; }  /* keyframes in base.css */
 
 /* Phones: stack URL, code and details */
 @media (max-width: 767.98px) {
@@ -213,13 +198,15 @@
   opacity: 1;
   outline: 4px solid var(--color-accent);
 }
-.cg-round-option.is-correct::after {
-  content: "✓ CORRECT";
+/* "✓ CORRECT" badge: in every option's HTML, shown only on the right one */
+.cg-correct-label {
+  display: none;
   position: absolute; top: 16px; right: 18px;
   padding: 4px 8px;
   background: var(--color-accent); color: var(--color-surface);
   font-size: 13px; font-weight: 700;
 }
+.cg-round-option.is-correct .cg-correct-label { display: block; }
 
 /* Phones / small screens: 2 × 2 */
 @media (max-width: 767.98px) {
@@ -265,16 +252,12 @@
   animation: cg-row .8s cubic-bezier(.2, .8, .2, 1) both;
   animation-delay: var(--delay);
 }
-/* 1st = black, 2nd = white, rest = paper */
-.cg-board-row:nth-child(1) { background: var(--color-ink); color: var(--color-paper); }
-.cg-board-row:nth-child(2) { background: var(--color-surface); }
-
-/* rows arrive from the bottom up: 5th first, winner last */
-.cg-board-row:nth-child(5) { --delay: .4s; }
-.cg-board-row:nth-child(4) { --delay: .75s; }
+/* 1st = black, 2nd = white, rest = paper; rows arrive bottom up (5th first, winner last) */
+.cg-board-row:nth-child(1) { --delay: 1.8s;  background: var(--color-ink); color: var(--color-paper); }
+.cg-board-row:nth-child(2) { --delay: 1.45s; background: var(--color-surface); }
 .cg-board-row:nth-child(3) { --delay: 1.1s; }
-.cg-board-row:nth-child(2) { --delay: 1.45s; }
-.cg-board-row:nth-child(1) { --delay: 1.8s; }
+.cg-board-row:nth-child(4) { --delay: .75s; }
+.cg-board-row:nth-child(5) { --delay: .4s; }
 
 @keyframes cg-row {
   from { opacity: 0; transform: translateY(40px); }
@@ -357,22 +340,16 @@
 }
 .cg-podium-spot { display: flex; flex-direction: column; gap: 14px; }
 
-/* reveal order: 3rd, then 2nd, then 1st */
-.cg-podium-3 { --delay: .6s; }
-.cg-podium-2 { --delay: 1.6s; }
-.cg-podium-1 { --delay: 2.6s; }
+/* Per place: reveal delay (3rd, then 2nd, then 1st), block height, rank size */
+.cg-podium-1 { --delay: 2.6s; --height: 330px; --rank: 160px; }
+.cg-podium-2 { --delay: 1.6s; --height: 240px; --rank: 120px; }
+.cg-podium-3 { --delay: .6s;  --height: 170px; --rank: 96px; }
 
 /* Name + points above each block */
 .cg-podium-info {
   display: flex; flex-direction: column; align-items: center; gap: 6px;
   animation: cg-fade .6s cubic-bezier(.2, .8, .2, 1) both;
   animation-delay: calc(var(--delay) + .5s);
-}
-.cg-podium-winner {
-  padding: 4px 10px;
-  background: var(--color-accent); color: var(--color-surface);
-  font-family: var(--font-mono); font-size: 13px; font-weight: 700;
-  letter-spacing: .1em; text-transform: uppercase;
 }
 .cg-podium-name {
   font-family: var(--font-mono); font-weight: 700;
@@ -386,6 +363,7 @@
 /* The blocks: rise from the base line */
 .cg-podium-block {
   display: flex; flex-direction: column; justify-content: space-between;
+  height: var(--height);
   padding: 18px 20px;
   border: 1.5px solid var(--color-ink); border-bottom: 0;
   font-family: var(--font-mono); text-align: left;
@@ -393,14 +371,11 @@
   animation: cg-rise .9s cubic-bezier(.2, .8, .2, 1) both;
   animation-delay: var(--delay);
 }
-.cg-podium-1 .cg-podium-block { height: 330px; background: var(--color-accent); color: var(--color-surface); }
-.cg-podium-2 .cg-podium-block { height: 240px; background: var(--color-ink);    color: var(--color-paper); }
-.cg-podium-3 .cg-podium-block { height: 170px; background: var(--color-surface); color: var(--color-ink); }
+.cg-podium-1 .cg-podium-block { background: var(--color-accent);  color: var(--color-surface); }
+.cg-podium-2 .cg-podium-block { background: var(--color-ink);     color: var(--color-paper); }
+.cg-podium-3 .cg-podium-block { background: var(--color-surface); color: var(--color-ink); }
 
-.cg-podium-rank { font-weight: 700; line-height: .85; letter-spacing: -.06em; }
-.cg-podium-1 .cg-podium-rank { font-size: 160px; }
-.cg-podium-2 .cg-podium-rank { font-size: 120px; }
-.cg-podium-3 .cg-podium-rank { font-size: 96px; }
+.cg-podium-rank { font-size: var(--rank); font-weight: 700; line-height: .85; letter-spacing: -.06em; }
 .cg-podium-bin { align-self: flex-end; font-size: 14px; opacity: .75; }
 
 @keyframes cg-rise {
@@ -442,10 +417,7 @@
   .cg-podium-name { font-size: 18px; }
   .cg-podium-1 .cg-podium-name { font-size: 22px; }
   .cg-podium-pts { font-size: 16px; }
-  .cg-podium-1 .cg-podium-block { height: 200px; }
-  .cg-podium-2 .cg-podium-block { height: 150px; }
-  .cg-podium-3 .cg-podium-block { height: 110px; }
-  .cg-podium-1 .cg-podium-rank { font-size: 88px; }
-  .cg-podium-2 .cg-podium-rank { font-size: 68px; }
-  .cg-podium-3 .cg-podium-rank { font-size: 52px; }
+  .cg-podium-1 { --height: 200px; --rank: 88px; }
+  .cg-podium-2 { --height: 150px; --rank: 68px; }
+  .cg-podium-3 { --height: 110px; --rank: 52px; }
 }

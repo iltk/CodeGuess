@@ -55,12 +55,12 @@
         </ul>
     </section>
 
-    <form asp-controller="Host" asp-action="Start" method="post" class="cg-host-actions">
+    <form asp-controller="Host" asp-action="Start" method="post" class="cg-actions">
         <input type="hidden" name="joinCode" value="@Model.JoinCode" />
         
         <button id="start-button"
                 type="submit"
-                class="cg-form-btn cg-host-btn"
+                class="cg-form-btn"
                 disabled="@((Model?.PlayerNames?.Count ?? 0) == 0)">
             Start game →
         </button>

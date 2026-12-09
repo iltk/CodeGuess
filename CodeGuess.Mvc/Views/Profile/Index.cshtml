@@ -13,7 +13,7 @@
     <h1 class="cg-profile-name mb-5">@User.Identity!.Name</h1>
 
     <div class="cg-panel d-flex flex-column gap-3">
-        <a asp-controller="Host" asp-action="Index" class="cg-form-btn w-100 text-decoration-none">Host a game →</a>
+        <a asp-controller="Host" asp-action="Index" class="cg-form-btn w-100">Host a game →</a>
 
         <form asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="/" method="post">
             <button type="submit" class="btn btn-outline-dark cg-btn-ghost w-100">Log out</button>

@@ -37,7 +37,7 @@
 /* ==========================================================================
    SECTION: Details box (code / deck / questions); label + value are reused
             in the result stats
-   VIEW:    Play/_Lobby, Play/_Result, Play/_TimeUp
+   VIEW:    Play/_Lobby, Play/_Finished, Play/_Result, Play/_TimeUp
    ========================================================================== */
 .cg-meta {
   display: grid;
@@ -57,7 +57,8 @@
   letter-spacing: .04em; overflow-wrap: anywhere;
 }
 
-/* 3-column meta box (code / deck / questions) */
+/* 2 or 3 columns: Play/_Finished (score / deck), Play/_Lobby (code / deck / questions) */
+.cg-meta-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
 .cg-meta-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .cg-meta-text { font-family: var(--font-sans); font-size: 16px; font-weight: 600; letter-spacing: 0; }
 
@@ -83,6 +84,7 @@
   clip-path: inset(0 100% 0 0);               /* hidden at start */
   animation: cg-binbar 8s steps(40) infinite;
 }
+/* -25% lets the window start fully off the left edge and leave fully off the right */
 @keyframes cg-binbar {
   0%   { clip-path: inset(0 100% 0 -25%); }
   100% { clip-path: inset(0 -25% 0 100%); }
@@ -97,10 +99,9 @@
 
 .cg-answer-head { margin-bottom: 16px; }
 
-/* Answering fills the space between header and footer, top-aligned:
-   <main> → #game → #in-progress-section → #answering-view → .cg-options each grow (flex: 1).
-   data-view is set by showRoundView, so this only applies while answering. */
-main[data-view="answering-view"] #in-progress-section { flex: 1; display: flex; flex-direction: column; }
+/* Round screens sit centred in the page; answering and result grow to fill it:
+   <main> → #game → #in-progress-section → #answering-view → .cg-options each grow (flex: 1). */
+#in-progress-section { flex: 1; display: flex; flex-direction: column; justify-content: center; }
 #answering-view { flex: 1; display: flex; flex-direction: column; padding: 32px 40px; }
 
 /* answer options: 2 × 2, both rows stretch to share the height */
@@ -134,7 +135,7 @@ button.cg-option:active { transform: scale(.98); }
 .cg-option-code { align-self: flex-end; font-size: 18px; opacity: .75; }
 
 /* Phones */
-@media (max-width: 600px) {
+@media (max-width: 767.98px) {
   #answering-view { padding: 16px; }
   .cg-options { min-height: 0; }
   .cg-option  { min-height: 150px; padding: 16px; }
@@ -155,25 +156,27 @@ button.cg-option:active { transform: scale(.98); }
    SECTION: Result panel (correct / wrong / time's up)
    VIEW:    Play/_Result, Play/_TimeUp
    ========================================================================== */
+/* The panel fills the whole page so its colour goes edge to edge;
+   .cg-result-content keeps the text in a centred column (max 680px). */
 .cg-result {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 40px;
+  color: var(--color-paper);
+  text-align: left;
+}
+.cg-result-content {
   width: 100%;
   max-width: 680px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
   gap: 28px;
-  padding: 40px;
-  color: var(--color-paper);
-  text-align: left;
 }
 .cg-result.is-correct { background: var(--color-accent); }
 .cg-result.is-wrong   { background: var(--color-ink); }
-
-/* paint the whole main area, edge to edge.
-   data-view and data-result are set in js/game/views.js */
-main[data-view="time-up-view"],
-main[data-view="result-view"][data-result="wrong"]   { background: var(--color-ink); }
-main[data-view="result-view"][data-result="correct"] { background: var(--color-accent); }
 
 /* shared pieces, adjusted for inside the panel */
 .cg-result .cg-kicker {
@@ -192,7 +195,7 @@ main[data-view="result-view"][data-result="correct"] { background: var(--color-a
 /* correct: pale mint for secondary text on green */
 .cg-result.is-correct .cg-kicker,
 .cg-result.is-correct .cg-meta-label,
-.cg-result.is-correct .cg-gain-unit { color: #CFE3D7; opacity: 1; }
+.cg-result.is-correct .cg-gain-unit { color: var(--color-sage-100); opacity: 1; }
 
 /* big "+842 PTS" */
 .cg-gain { display: flex; align-items: baseline; gap: 12px; }
@@ -233,7 +236,7 @@ main[data-view="result-view"][data-result="correct"] { background: var(--color-a
 }
 
 /* Phones: stack the stats */
-@media (max-width: 600px) {
+@media (max-width: 767.98px) {
   .cg-result { padding: 28px 20px; }
   .cg-stats { grid-template-columns: 1fr; }
   .cg-stats > div + div { border-left: 0; border-top: 1.5px solid currentColor; }
@@ -262,31 +265,6 @@ main[data-view="result-view"][data-result="correct"] { background: var(--color-a
   font-size: clamp(96px, 16vw, 200px); line-height: .9; letter-spacing: -.06em;
 }
 .cg-final-place.is-podium .cg-final-place-value { color: var(--color-accent); }
-
-.cg-final-podium {
-  padding: 6px 12px;
-  background: var(--color-accent); color: var(--color-surface);
-  font-family: var(--font-mono); font-size: 13px; font-weight: 700;
-  letter-spacing: .08em; text-transform: uppercase;
-}
-
-/* Final score | Deck */
-.cg-final-meta {
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
-  width: 100%; max-width: 600px;
-  border: 1.5px solid var(--color-ink); background: var(--color-surface);
-  text-align: left;
-}
-.cg-final-meta > div { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; min-width: 0; }
-.cg-final-meta > div + div { border-left: 1.5px solid var(--color-ink); }
-.cg-final-score { font-family: var(--font-mono); font-weight: 700; font-size: 26px; }
-.cg-final-deck  { font-weight: 600; font-size: 17px; overflow-wrap: anywhere; }
-
-/* Phones */
-@media (max-width: 575.98px) {
-  .cg-final-meta { grid-template-columns: 1fr; }
-  .cg-final-meta > div + div { border-left: 0; border-top: 1.5px solid var(--color-ink); }
-}
 
 
 /* ==========================================================================
@@ -332,17 +310,17 @@ main[data-view="result-view"][data-result="correct"] { background: var(--color-a
   .cg-scene { max-width: 960px; padding: 48px 40px; }
 
   /* bigger type for the wider page */
-  #game .cg-kicker    { font-size: 15px; }
-  #game .cg-row-label { font-size: 15px; }
-  .cg-scene .cg-display { font-size: clamp(64px, 7vw, 96px); }
-  .cg-scene .cg-display-xl { font-size: clamp(88px, 10vw, 152px); }
-  .cg-scene .cg-hint { font-size: 17px; }
+  .cg-kicker    { font-size: 15px; }
+  .cg-row-label { font-size: 15px; }
+  .cg-display   { font-size: clamp(64px, 7vw, 96px); }
+  .cg-display-xl { font-size: clamp(88px, 10vw, 152px); }
+  .cg-hint      { font-size: 17px; }
 
   /* Lobby: details box */
   .cg-meta > div { padding: 20px 24px; }
-  .cg-meta .cg-meta-label { font-size: 12px; }
-  .cg-meta .cg-meta-value { font-size: 28px; }
-  .cg-meta .cg-meta-text  { font-size: 20px; }
+  .cg-meta-label { font-size: 12px; }
+  .cg-meta-value { font-size: 28px; }
+  .cg-meta-text  { font-size: 20px; }
 
   /* Get ready */
   .cg-ready-bars { max-width: 640px; }
@@ -350,28 +328,25 @@ main[data-view="result-view"][data-result="correct"] { background: var(--color-a
   /* Answering: same width as the host's question screen */
   .cg-scene-wide { max-width: 1440px; }
   .cg-options { gap: 16px; }
-  #answer-buttons .cg-option { padding: 28px 32px; }
-  #answer-buttons .cg-option-letter { font-size: clamp(120px, 12vw, 180px); }
-  #answer-buttons .cg-option-code { font-size: 22px; }
+  .cg-options .cg-option { padding: 28px 32px; }
+  .cg-options .cg-option-letter { font-size: clamp(120px, 12vw, 180px); }
+  .cg-options .cg-option-code { font-size: 22px; }
 
   /* Locked in */
   .cg-option-locked { width: 240px; height: 240px; }
 
   /* Result + time's up: heading across the top, points | stats below */
-  .cg-result {
+  .cg-result { padding: 48px 40px; }
+  .cg-result-content {
     max-width: 1200px;
     display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 480px);
     align-items: end; gap: 28px 64px;
-    padding: 48px 40px;
   }
-  .cg-result > .cg-kicker,
-  .cg-result > .cg-display { grid-column: 1 / -1; }
-  .cg-result > .cg-display { margin-bottom: 36px; font-size: clamp(88px, 11vw, 160px); }
+  .cg-result-content > .cg-kicker,
+  .cg-result-content > .cg-display { grid-column: 1 / -1; }
+  .cg-result-content > .cg-display { margin-bottom: 36px; font-size: clamp(88px, 11vw, 160px); }
   .cg-stats > div { padding: 20px 24px; }
   .cg-stats .cg-meta-value { font-size: 32px; }
-
-  /* Final results */
-  .cg-final-meta { max-width: 720px; }
 }
 
 /* Short laptop screens: keep locked in + final results above the fold */

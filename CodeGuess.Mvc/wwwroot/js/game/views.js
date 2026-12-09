@@ -29,7 +29,6 @@ export const statTargets = {
 const finalPlaceBox = document.getElementById("final-place-box");
 const finalPodium = document.getElementById("final-podium");
 
-const mainElement = document.querySelector("main");
 
 function show(element) {
     element.hidden = false;
@@ -43,8 +42,6 @@ function hide(element) {
 export function showSection(state) {
     document.querySelectorAll(".tab-content").forEach(section => hide(section));
     show(document.getElementById(sectionIds[state]));
-    mainElement.dataset.view = sectionIds[state];
-    delete mainElement.dataset.result;
 }
 
 // show the in-progress section with only this view visible
@@ -52,7 +49,6 @@ export function showRoundView(viewId) {
     showSection(GameState.InProgress);
     document.querySelectorAll(".round-view").forEach(view => hide(view));
     show(document.getElementById(viewId));
-    mainElement.dataset.view = viewId; 
 }
 
 // call once, onPick(option, index) runs when a button is clicked
@@ -94,7 +90,6 @@ export function showAnswerResult(text, isCorrect) {
     answerResultElement.textContent = isCorrect ? "CORRECT" : "NOT QUITE";
 
     showRoundView("result-view");
-    mainElement.dataset.result = isCorrect ? "correct" : "wrong";   
 }
 
 // time's up panel, 

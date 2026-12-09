@@ -1,11 +1,11 @@
 /* ##########################################################################
-   HOME.CSS: loaded by Views/Play/Index.cshtml + Views/Host/Index.cshtml
+   HOME.CSS: loaded by Views/Play/Index.cshtml + Views/Host/Index.cshtml + Views/Profile/Index.cshtml
    ########################################################################## */
 
 
 /* ==========================================================================
    SECTION: Hero (big CodeGuess title + tagline)
-   VIEW:    Play/Index, Host/Index
+   VIEW:    Play/Index, Host/Index, Profile/Index
    ========================================================================== */
 .cg-hero-title {
   font-family: var(--font-mono); font-weight: 700;
@@ -13,8 +13,8 @@
   margin-bottom: 16px;
 }
 .cg-hero-guess { color: var(--color-accent); }
-.cg-hero-scramble { color: var(--color-sage-scramble); }    /* added by site.js */
-.cg-hero-tagline { font-size: 19px; color: var(--color-text-secondary); }
+.cg-hero-scramble { color: var(--color-sage-300); }    /* added by site.js */
+.cg-hero-tagline { font-size: 19px; color: var(--color-text-muted); }
 
 /* Profile page: the user's name/email, smaller than the hero logo */
 .cg-profile-name {
@@ -51,11 +51,13 @@ a.cg-panel-tab:hover { background: var(--color-accent); color: var(--color-surfa
   display: block; margin-bottom: 8px;
   font-family: var(--font-mono); font-size: 13px; font-weight: 700; text-transform: uppercase;
 }
-.cg-form-input {
+.cg-form-input,
+.cg-form-select {
   height: 56px; padding: 0 16px;
-  background: var(--color-surface); color: var(--color-ink);
+  background-color: var(--color-surface); color: var(--color-ink);
   border: 1.5px solid var(--color-ink); border-radius: 0; font-size: 17px;
 }
+.cg-form-select { width: 100%; font-weight: 600; cursor: pointer; }
 .cg-form-input:focus,
 .cg-form-select:focus { outline: 3px solid var(--color-accent); outline-offset: 2px; }
 .cg-form-input-pin { height: 64px; font-family: var(--font-mono); font-size: 26px; letter-spacing: .2em; }
@@ -66,23 +68,11 @@ a.cg-panel-tab:hover { background: var(--color-accent); color: var(--color-surfa
 
 
 /* ==========================================================================
-   SECTION: Deck picker + guest note
-   VIEW:    Host/Index
+   SECTION: Guest note + small outlined button
+   VIEW:    Host/Index, Profile/Index
    ========================================================================== */
 
-/* Dropdown styled like .cg-form-input, with our own chevron */
-.cg-form-select {
-  width: 100%; height: 64px; padding: 0 52px 0 18px;
-  border: 1.5px solid var(--color-ink); border-radius: 0;
-  background: var(--color-surface)
-  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23111111' stroke-width='2'/%3E%3C/svg%3E")
-  no-repeat right 20px center;
-  -webkit-appearance: none; appearance: none;
-  font-size: 17px; font-weight: 600; color: var(--color-ink);
-  cursor: pointer;
-}
-
-/* "Hosting as a guest" row */
+/* "Hosting as <name>" row */
 .cg-guest-note {
   display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
   gap: 10px 16px; padding-top: 12px;
@@ -90,7 +80,7 @@ a.cg-panel-tab:hover { background: var(--color-accent); color: var(--color-surfa
 }
 .cg-guest-note p {
   flex: 1 1 220px; margin: 0;
-  font-size: 15px; line-height: 1.45; color: var(--color-text-secondary);
+  font-size: 15px; line-height: 1.45; color: var(--color-text-muted);
 }
 
 /* small outlined mono button (Bootstrap's btn-outline-dark does the colours) */

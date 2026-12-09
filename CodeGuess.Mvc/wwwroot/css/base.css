@@ -28,7 +28,7 @@ a:hover {
    SECTION: Header + page column
    VIEW:    Views/Shared/_Layout.cshtml
    ========================================================================== */
-.cg-page { min-width: 0; }               
+.cg-page { min-width: 0; }               /* lets the page column shrink beside the rain gutters */
 
 .cg-header {
   display: flex; justify-content: space-between; align-items: center;
@@ -77,8 +77,8 @@ a:hover {
 .cg-rain {
   position: absolute; inset: 0;
   display: flex; justify-content: center;
-  align-items: flex-start;              
-  gap: 16px;                          
+  align-items: flex-start;               /* columns keep their own height, so -50% below is half the digits */
+  gap: 16px;
   font-family: var(--font-mono); font-size: 13px; line-height: 16px;
   color: var(--color-sage-200);
   user-select: none;
@@ -95,6 +95,7 @@ a:hover {
 .cg-rain-col:nth-child(3n+2) { animation-duration: 48s; color: var(--color-sage-300); }
 .cg-rain-col:nth-child(4n)   { animation-duration: 80s; color: var(--color-sage-100); }
 
+/* each column holds its digits twice (_BinaryRain.cshtml), so sliding by half loops seamlessly */
 @keyframes cg-rain-fall {
   from { transform: translateY(-50%); }
   to   { transform: translateY(0); }
@@ -104,32 +105,41 @@ a:hover {
 /* ==========================================================================
    SECTION: Main button
    VIEW:    Play/Index, Play/_Finished, Host/Index, Host/Lobby,
-            Host/LeaderBoard, Host/Final
+            Host/LeaderBoard, Host/Final, Profile/Index
+   Works on <button> and <a>; the colour is repeated on :hover to beat a:hover.
    ========================================================================== */
 .cg-form-btn {
-  height: 60px; border: 1.5px solid var(--color-ink);
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 60px; padding: 0 32px;
+  border: 1.5px solid var(--color-ink);
   background: var(--color-ink); color: var(--color-surface);
-  font-weight: 600; font-size: 17px;
+  font-weight: 600; font-size: 17px; text-decoration: none;
 }
-.cg-form-btn:hover { background: var(--color-accent); border-color: var(--color-accent); }
+.cg-form-btn:hover { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-surface); }
 
 /* Locked (Host/Lobby: until a player joins) */
 .cg-form-btn:disabled,
 .cg-form-btn:disabled:hover {
   background: transparent;
-  border-color: var(--color-on-bar-faint);
-  color: var(--color-on-bar-faint);
+  border-color: var(--color-text-faint);
+  color: var(--color-text-faint);
   cursor: not-allowed;
 }
 
-/* <a> styled as .cg-form-btn: centre the text, and beat the global a / a:hover colours */
-.cg-final-btn {
-  display: inline-flex; align-items: center; justify-content: center;
-  padding: 0 32px; margin-top: 8px;
-  text-decoration: none;
+/* Centred row of buttons (Host/Lobby, Host/LeaderBoard, Host/Final) */
+.cg-actions { display: flex; justify-content: center; }
+
+
+/* ==========================================================================
+   SECTION: Small green label ("Winner", "You made the podium")
+   VIEW:    Host/Final, Play/_Finished
+   ========================================================================== */
+.cg-badge {
+  padding: 4px 10px;
+  background: var(--color-accent); color: var(--color-surface);
+  font-family: var(--font-mono); font-size: 13px; font-weight: 700;
+  letter-spacing: .1em; text-transform: uppercase;
 }
-.cg-final-btn,
-.cg-final-btn:hover { color: var(--color-surface); }
 
 
 /* ==========================================================================

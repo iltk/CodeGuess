@@ -9,20 +9,20 @@
         <span id="final-place" class="cg-final-place-value">–</span>
     </div>
 
-    <span id="final-podium" class="cg-final-podium" hidden>
+    <span id="final-podium" class="cg-badge" hidden>
         You made the podium · Look at the big screen
     </span>
 
-    <div class="cg-final-meta">
+    <div class="cg-meta cg-meta-2">
         <div>
-            <span class="cg-final-label">Final score</span>
-            <span id="final-score" class="cg-final-score">0</span>
+            <span class="cg-meta-label">Final score</span>
+            <span id="final-score" class="cg-meta-value">0</span>
         </div>
         <div>
-            <span class="cg-final-label">Deck</span>
-            <span class="cg-final-deck">@Model.DeckName</span>
+            <span class="cg-meta-label">Deck</span>
+            <span class="cg-meta-value cg-meta-text">@Model.DeckName</span>
         </div>
     </div>
 
-    <a asp-controller="Play" asp-action="Index" class="cg-form-btn cg-final-btn">Play another game</a>
+    <a asp-controller="Play" asp-action="Index" class="cg-form-btn">Play another game</a>
 </section>

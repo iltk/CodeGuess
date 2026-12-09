@@ -34,7 +34,7 @@
                     <div class="cg-podium-info">
                         @if (place == 1)
                         {
-                            <span class="cg-podium-winner">Winner</span>
+                            <span class="cg-badge">Winner</span>
                         }
                         <span class="cg-podium-name">@player.Nickname</span>
                         <span class="cg-podium-pts">@player.Score.ToString("N0") <small>pts</small></span>
@@ -65,7 +65,7 @@
         </div>
     }
 
-    <div class="cg-board-actions">
-        <a asp-controller="Host" asp-action="Index" class="cg-form-btn cg-final-btn">New game</a>
+    <div class="cg-actions">
+        <a asp-controller="Host" asp-action="Index" class="cg-form-btn">New game</a>
     </div>
 </main>

@@ -7,8 +7,7 @@ function animateTitle() {
     const code = document.querySelector(".cg-hero-code");
     const guess = document.querySelector(".cg-hero-guess");
 
-    // window.gsap is missing if the CDN is unreachable
-    if (!code || !guess || !window.gsap) return;
+    if (!code || !guess) return;
 
     const FRAME_SECONDS = 0.06;     // one frame every 60ms
     const FRAMES_PER_LETTER = 3;    // a new letter locks every 180ms
@@ -38,25 +37,16 @@ function animateTitle() {
     }
 
     const totalFrames = letters.length * FRAMES_PER_LETTER;
-    const clock = { frame: 0 };
-    let lastFrame = 0;
+    const pauseFrames = Math.round(LOOP_DELAY_SECONDS / FRAME_SECONDS);   // hold the full word for 3s
+    let frame = 0;
 
     renderFrame(0);
 
-    gsap.to(clock, {
-        frame: totalFrames,
-        duration: totalFrames * FRAME_SECONDS,
-        ease: "none",
-        repeat: -1,
-        repeatDelay: LOOP_DELAY_SECONDS,
-        onUpdate() {
-            const frame = Math.floor(clock.frame);
-            if (frame === lastFrame) return; // only draw when the 60ms clock ticks
-
-            lastFrame = frame;
-            renderFrame(frame);
-        },
-    });
+    // one tick every 60ms: scramble → lock letters one by one → hold → start again
+    setInterval(() => {
+        frame = (frame + 1) % (totalFrames + pauseFrames);
+        renderFrame(Math.min(frame, totalFrames));
+    }, FRAME_SECONDS * 1000);
 }
 
 animateTitle();
