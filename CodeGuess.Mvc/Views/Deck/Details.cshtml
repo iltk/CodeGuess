@@ -1,0 +1,80 @@
+@model DeckDetailsViewModel
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/home.css" asp-append-version="true" />
+}
+
+<section class="d-flex flex-column align-items-center px-3 py-5">
+
+    <div class="cg-panel cg-panel-wide d-flex flex-column gap-4">
+        <div>
+            <a asp-action="Index" class="cg-form-hint">← All decks</a>
+            <h1 class="cg-profile-name mt-2 mb-0">@Model.Name</h1>
+        </div>
+
+        @if (TempData["Error"] is string error)
+        {
+            <p class="cg-form-error mb-0">@error</p>
+        }
+
+        @if (Model.Questions.Count == 0)
+        {
+            <p class="cg-form-hint mb-0">No questions yet. A deck needs at least one to be played.</p>
+        }
+        else
+        {
+            <ol class="cg-list">
+                @foreach (var question in Model.Questions)
+                {
+                    <li>
+                        <div class="cg-list-body">
+                            <span class="cg-form-label mb-1">Q@(question.Number) · @question.CorrectAnswer</span>
+                            <pre>@question.Code</pre>
+                        </div>
+                    </li>
+                }
+            </ol>
+        }
+
+        <form asp-action="AddQuestion" asp-route-id="@Model.Id" method="post" class="d-flex flex-column gap-3">
+            <h2 class="cg-form-label mb-0">Add a question</h2>
+            <div asp-validation-summary="ModelOnly" class="cg-form-error"></div>
+
+            <div>
+                <label asp-for="NewQuestion.Code" class="cg-form-label">Code</label>
+                <textarea asp-for="NewQuestion.Code" class="cg-form-input cg-form-code w-100" rows="6"
+                          placeholder="Console.WriteLine(&quot;Hello&quot;);"></textarea>
+                <span asp-validation-for="NewQuestion.Code" class="cg-form-error"></span>
+            </div>
+
+            <div>
+                <label asp-for="NewQuestion.CorrectAnswer" class="cg-form-label"></label>
+                <input asp-for="NewQuestion.CorrectAnswer" class="cg-form-input w-100" />
+                <span asp-validation-for="NewQuestion.CorrectAnswer" class="cg-form-error"></span>
+            </div>
+
+            <div>
+                <label asp-for="NewQuestion.WrongAnswer1" class="cg-form-label"></label>
+                <input asp-for="NewQuestion.WrongAnswer1" class="cg-form-input w-100" />
+                <span asp-validation-for="NewQuestion.WrongAnswer1" class="cg-form-error"></span>
+            </div>
+
+            <div>
+                <label asp-for="NewQuestion.WrongAnswer2" class="cg-form-label"></label>
+                <input asp-for="NewQuestion.WrongAnswer2" class="cg-form-input w-100" />
+                <span asp-validation-for="NewQuestion.WrongAnswer2" class="cg-form-error"></span>
+            </div>
+
+            <div>
+                <label asp-for="NewQuestion.WrongAnswer3" class="cg-form-label"></label>
+                <input asp-for="NewQuestion.WrongAnswer3" class="cg-form-input w-100" />
+                <span asp-validation-for="NewQuestion.WrongAnswer3" class="cg-form-error"></span>
+            </div>
+
+            <button type="submit" class="cg-form-btn w-100">Add question →</button>
+        </form>
+    </div>
+</section>

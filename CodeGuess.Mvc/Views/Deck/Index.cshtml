@@ -1,0 +1,57 @@
+@model DeckListViewModel
+@{
+    ViewData["Title"] = "Decks";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/home.css" asp-append-version="true" />
+}
+
+<section class="d-flex flex-column align-items-center px-3 py-5">
+
+    <div class="cg-panel cg-panel-wide d-flex flex-column gap-4">
+        <div>
+            <a asp-controller="Host" asp-action="Index" class="cg-form-hint">← Host a game</a>
+            <h1 class="cg-profile-name mt-2 mb-0">Decks</h1>
+        </div>
+
+        @if (TempData["Error"] is string error)
+        {
+            <p class="cg-form-error mb-0">@error</p>
+        }
+
+        @if (Model.Decks.Count == 0)
+        {
+            <p class="cg-form-hint mb-0">No decks yet. Create one below.</p>
+        }
+        else
+        {
+            <ul class="cg-list">
+                @foreach (var deck in Model.Decks)
+                {
+                    <li>
+                        <a asp-action="Details" asp-route-id="@deck.Id" class="cg-list-title">@deck.Name</a>
+
+                        <form asp-action="Delete" method="post"
+                              onsubmit="return confirm('Delete this deck and all its questions?');">
+                            <input type="hidden" name="deckId" value="@deck.Id" />
+                            <button type="submit" class="btn btn-outline-dark cg-btn-ghost">Delete</button>
+                        </form>
+                    </li>
+                }
+            </ul>
+        }
+
+        <form asp-action="Create" method="post" class="d-flex flex-column gap-3">
+            <div asp-validation-summary="ModelOnly" class="cg-form-error"></div>
+
+            <div>
+                <label asp-for="NewDeckName" class="cg-form-label">New deck</label>
+                <input asp-for="NewDeckName" class="cg-form-input w-100" placeholder="Deck name" />
+                <span asp-validation-for="NewDeckName" class="cg-form-error"></span>
+            </div>
+
+            <button type="submit" class="cg-form-btn w-100">Create deck →</button>
+        </form>
+    </div>
+</section>
