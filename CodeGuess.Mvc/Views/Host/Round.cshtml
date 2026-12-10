@@ -14,7 +14,7 @@
             <p class="cg-round-kicker">Question @(Model.CurrentQuestionPosition + 1) / @Model.TotalQuestions</p>
             <h1 class="cg-round-title">Which project is this from?</h1>
         </div>
-        <p id="countdown" class="cg-round-timer" role="timer">00:10</p>
+        <p id="countdown" class="cg-round-timer" role="timer">00:20</p>
     </div>
 
     <!-- Code snippet -->
@@ -77,10 +77,10 @@
             }, 1000);
         });
 
-        // time is up, reveal the answer, then move on after 8 s to leaderboard
+        // time is up, reveal the answer, then move on after 3 s to leaderboard
         connection.on("TimerStopped", async () => {
             await showCorrectAnswer();
-            setTimeout(goToNextScreen, 8000);
+            setTimeout(goToNextScreen, 5000);
         });
 
         // fetch correct answer and marks it in the list

@@ -14,7 +14,7 @@ public static class ScoreCalculator
 
         //max points that player can get per question
         double maxPoints = 1000;
-        double responseRatio = responseTime / 10;
+        double responseRatio = responseTime / GameService.QuestionSeconds;
 
         //award player full points
         if (responseTime <= 0.5)

@@ -22,9 +22,9 @@ public class ScoreCalculatorTests
     }
 
     [TestMethod]
-    [DataRow(1.0, 950.0)]
-    [DataRow(5.0, 750.0)]
-    [DataRow(10.0, 500.0)]
+    [DataRow(1.0, 975.0)]
+    [DataRow(5.0, 875.0)]
+    [DataRow(20.0, 500.0)]
     public void Calculate_RegularResponse_ReturnsCorrectPoints(double responseTime, double expected)
     {
 
