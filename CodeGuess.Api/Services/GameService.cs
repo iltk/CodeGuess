@@ -12,7 +12,7 @@ namespace CodeGuess.Api.Services;
 
 public class GameService: IGameService
 {
-    public const int QuestionSeconds = 10;
+    public const int QuestionSeconds = 20;
 
     private readonly AppDbContext _db;
     private readonly IHubContext<GameHub> _hub;
@@ -32,6 +32,10 @@ public class GameService: IGameService
             return null;
         
         int totalQuestions = await CountQuestionsAsync(deckId);
+
+        // a deck with no questions can't be played
+        if (totalQuestions == 0)
+            return null;
 
         var session = new GameSession
         {
