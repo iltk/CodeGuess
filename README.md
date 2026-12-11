@@ -1,5 +1,8 @@
 # CodeGuess
 
+**Project name:** CodeGuess  
+**Made by:** Illia Tkach
+
 A Kahoot-style quiz for programmers. The host picks a deck and opens a game. Players join from their phones with a 4-character code, and each round they see a code snippet and pick the right answer before the 20-second timer runs out. Faster correct answers score more.
 
 
