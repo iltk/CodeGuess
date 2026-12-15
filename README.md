@@ -5,7 +5,6 @@
 
 A Kahoot-style quiz for programmers. The host picks a deck and opens a game. Players join from their phones with a 4-character code, and each round they see a code snippet and pick the right answer before the 20-second timer runs out. Faster correct answers score more.
 
-
 ## How a game works
 
 1. **Host** logs in, picks a deck on the host page and creates a game. The API generates a unique join code.
@@ -91,7 +90,6 @@ CodeGuess.sln
 | GET | `/api/game/{joinCode}/players/{playerId}/game` | a player's view of the game |
 
 Swagger UI is at `/swagger` when the API runs in Development.
-
 
 ## Running locally
 
