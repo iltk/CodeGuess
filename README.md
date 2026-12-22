@@ -5,6 +5,59 @@
 
 A Kahoot-style quiz for programmers. The host picks a deck and opens a game. Players join from their phones with a 4-character code, and each round they see a code snippet and pick the right answer before the 20-second timer runs out. Faster correct answers score more.
 
+## Screenshots
+
+### Joining and hosting
+
+| Join a game | Host a game |
+|---|---|
+| ![Join page](docs/screenshots/join-desktop.png) | ![Host page with deck picker](docs/screenshots/host.png) |
+
+| Host profile | Host lobby |
+|---|---|
+| ![Host profile](docs/screenshots/profile.png) | ![Host lobby with join code and players](docs/screenshots/host-lobby.png) |
+
+### A round on the big screen
+
+| Question with timer | Correct answer revealed |
+|---|---|
+| ![Host round](docs/screenshots/host-round.png) | ![Host reveal](docs/screenshots/host-reveal.png) |
+
+| Leaderboard | Final results |
+|---|---|
+| ![Leaderboard](docs/screenshots/host-leaderboard.png) | ![Final podium](docs/screenshots/host-final.png) |
+
+### On the player's phone
+
+<table>
+  <tr>
+    <th>Lobby</th>
+    <th>Answering</th>
+    <th>Locked in</th>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/player-lobby.png" alt="Player lobby" width="240"></td>
+    <td><img src="docs/screenshots/player-answering.png" alt="Answer buttons" width="240"></td>
+    <td><img src="docs/screenshots/player-locked-in.png" alt="Answer locked in" width="240"></td>
+  </tr>
+  <tr>
+    <th>Correct</th>
+    <th>Incorrect</th>
+    <th>Final place</th>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/player-correct.png" alt="Correct answer screen" width="240"></td>
+    <td><img src="docs/screenshots/player-incorrect.png" alt="Incorrect answer screen" width="240"></td>
+    <td><img src="docs/screenshots/player-final.png" alt="Player final results" width="240"></td>
+  </tr>
+</table>
+
+### Managing decks
+
+| Deck list | Deck details and new question form |
+|---|---|
+| ![Deck list](docs/screenshots/decks.png) | ![Deck details](docs/screenshots/deck-details.png) |
+
 ## How a game works
 
 1. **Host** logs in, picks a deck on the host page and creates a game. The API generates a unique join code.
